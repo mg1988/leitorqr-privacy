@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitor QR — Leia e crie códigos QR com segurança.</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#F4F6FB;--card:#FFFFFF;--text:#111418;--sub:#5B6475;--line:#E3E7EF;--brand:#2A52F0;--fill:#2449E6}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0E14;--card:#151A23;--text:#F2F4F8;--sub:#9AA3B2;--line:#2A3140;--brand:#7C9BFF;--fill:#3D63F5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans","PingFang SC","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:46rem;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.menu{display:flex;gap:16px;font-size:.95rem}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.langs button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.hero{text-align:center;padding:48px 0 28px}
+.hero img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(17,20,24,.16)}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:22px 0 6px}
+.hero p{color:var(--sub);font-size:1.12rem;margin:0}
+.cta{display:inline-block;margin-top:24px;padding:12px 22px;border-radius:999px;background:var(--fill);color:#fff;font-weight:600}
+.cta.soon{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin:12px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h3{margin:0 0 4px;font-size:1.02rem}.card p{margin:0;color:var(--sub)}
+.note{text-align:center;color:var(--sub);font-size:.95rem;margin:8px 0 40px}
+h1.page{font-size:1.7rem;margin:28px 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px}
+h3{font-size:1.02rem;margin:22px 0 4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;list-style-position:outside}
+details p{margin:8px 0 0;color:var(--sub)}
+.contact{margin:30px 0 10px;text-align:left}
+.contact .cta{margin-top:12px}
+.updated{color:var(--sub);font-size:.85rem}
+.summary{color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 48px;color:var(--sub);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
+.js [data-lang]{display:none}.js [data-lang].on{display:block}.js nav[data-lang].on{display:flex}
+</style>
+
+<script>
+(function(){
+  var langs=["pt", "en", "zh", "ja"], root=document.documentElement; root.classList.add('js');
+  function pick(){
+    var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+    if(saved&&langs.indexOf(saved)>=0) return saved;
+    var nav=(navigator.languages||[navigator.language||'en']);
+    for(var i=0;i<nav.length;i++){var c=(nav[i]||'').slice(0,2).toLowerCase(); if(langs.indexOf(c)>=0) return c;}
+    return 'en';
+  }
+  function show(l){
+    document.querySelectorAll('[data-lang]').forEach(function(n){n.classList.toggle('on',n.getAttribute('data-lang')===l)});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.value===l)});
+    root.lang=l; try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){show(b.value)})});
+    show(pick());
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt="">Leitor QR</a>
+  <div class="menu"><span data-lang="pt"><a href="index.html">Início</a> · <a href="support.html">Suporte</a> · <a href="privacy-policy.html">Privacidade</a></span><span data-lang="en"><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy-policy.html">Privacy</a></span><span data-lang="zh"><a href="index.html">首页</a> · <a href="support.html">支持</a> · <a href="privacy-policy.html">隐私</a></span><span data-lang="ja"><a href="index.html">ホーム</a> · <a href="support.html">サポート</a> · <a href="privacy-policy.html">プライバシー</a></span></div>
+</header>
+<div class="langs" role="group"><button type="button" value="pt" aria-pressed="false">Português</button><button type="button" value="en" aria-pressed="false">English</button><button type="button" value="zh" aria-pressed="false">简体中文</button><button type="button" value="ja" aria-pressed="false">日本語</button></div>
+<main data-lang="pt">
+<section class="hero"><img src="assets/icon.png" alt="Leitor QR"><h1>Leitor QR</h1><p>Leia e crie códigos QR com segurança.</p><span class="cta soon">Em breve na App Store</span></section>
+<section class="grid"><div class="card"><h3>Leitura rápida e segura</h3><p>Leia códigos QR e de barras pela câmera ou a partir de fotos. Links suspeitos são sinalizados antes de você abrir.</p></div><div class="card"><h3>Códigos QR bonitos</h3><p>Crie códigos para sites, Wi‑Fi, contatos e redes sociais, com estilos, cores e o seu logotipo.</p></div><div class="card"><h3>Wi‑Fi num toque</h3><p>Leia o código de uma rede e conecte-se sem digitar a senha.</p></div><div class="card"><h3>Privado por padrão</h3><p>Tudo fica no seu iPhone. Sem conta, sem rastreamento, sem anúncios.</p></div></section>
+<p class="note">Recursos essenciais gratuitos. O Premium é uma compra única — sem assinatura.</p>
+</main>
+<main data-lang="en">
+<section class="hero"><img src="assets/icon.png" alt="Leitor QR"><h1>Leitor QR</h1><p>Scan and create QR codes, safely.</p><span class="cta soon">Coming soon to the App Store</span></section>
+<section class="grid"><div class="card"><h3>Fast, safe scanning</h3><p>Scan QR codes and barcodes with the camera or from photos. Suspicious links are flagged before you open them.</p></div><div class="card"><h3>Beautiful QR codes</h3><p>Create codes for websites, Wi‑Fi, contacts and social profiles — with styles, colors and your own logo.</p></div><div class="card"><h3>Wi‑Fi in one tap</h3><p>Scan a network&#x27;s code and join without typing the password.</p></div><div class="card"><h3>Private by design</h3><p>Everything stays on your iPhone. No account, no tracking, no ads.</p></div></section>
+<p class="note">Core features are free. Premium is a one-time purchase — no subscription.</p>
+</main>
+<main data-lang="zh">
+<section class="hero"><img src="assets/icon.png" alt="Leitor QR"><h1>Leitor QR</h1><p>安全地扫码，漂亮地生成二维码。</p><span class="cta soon">即将登陆 App Store</span></section>
+<section class="grid"><div class="card"><h3>快速、安全地扫码</h3><p>用相机或相册图片识别二维码和条形码。可疑链接在打开前就会提醒你。</p></div><div class="card"><h3>漂亮的二维码</h3><p>为网址、Wi‑Fi、名片和社交主页生成二维码，样式、颜色、Logo 都能自己定。</p></div><div class="card"><h3>一键连 Wi‑Fi</h3><p>扫一下网络的二维码，不用输密码就能连上。</p></div><div class="card"><h3>隐私优先</h3><p>所有数据只存在你的 iPhone 上。无需注册，不追踪，没有广告。</p></div></section>
+<p class="note">基础功能免费。高级版一次买断，不是订阅。</p>
+</main>
+<main data-lang="ja">
+<section class="hero"><img src="assets/icon.png" alt="Leitor QR"><h1>Leitor QR</h1><p>QRコードを安全に読み取り、美しく作成。</p><span class="cta soon">App Store にまもなく登場</span></section>
+<section class="grid"><div class="card"><h3>すばやく安全に読み取り</h3><p>カメラや写真から QR コード・バーコードを読み取り。怪しいリンクは開く前に警告します。</p></div><div class="card"><h3>美しい QR コード</h3><p>Web サイト、Wi‑Fi、連絡先、SNS 用のコードを、スタイル・色・ロゴを選んで作成できます。</p></div><div class="card"><h3>Wi‑Fi にワンタップで接続</h3><p>ネットワークのコードを読み取るだけで、パスワード入力なしで接続できます。</p></div><div class="card"><h3>プライバシー重視</h3><p>データはすべて iPhone の中だけ。アカウント不要、トラッキングなし、広告なし。</p></div></section>
+<p class="note">基本機能は無料。プレミアムは買い切りで、サブスクリプションではありません。</p>
+</main>
+<footer><nav data-lang="pt"><a href="support.html">Suporte</a><a href="privacy-policy.html#privacy">Privacidade</a><a href="privacy-policy.html#terms">Termos</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="en"><a href="support.html">Support</a><a href="privacy-policy.html#privacy">Privacy</a><a href="privacy-policy.html#terms">Terms</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="zh"><a href="support.html">支持</a><a href="privacy-policy.html#privacy">隐私</a><a href="privacy-policy.html#terms">条款</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="ja"><a href="support.html">サポート</a><a href="privacy-policy.html#privacy">プライバシー</a><a href="privacy-policy.html#terms">利用規約</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><span>© 2026 Leitor QR</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitor QR — Política de Privacidade / Privacy Policy</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#F4F6FB;--card:#FFFFFF;--text:#111418;--sub:#5B6475;--line:#E3E7EF;--brand:#2A52F0;--fill:#2449E6}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0E14;--card:#151A23;--text:#F2F4F8;--sub:#9AA3B2;--line:#2A3140;--brand:#7C9BFF;--fill:#3D63F5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans","PingFang SC","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:46rem;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.menu{display:flex;gap:16px;font-size:.95rem}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.langs button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.hero{text-align:center;padding:48px 0 28px}
+.hero img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(17,20,24,.16)}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:22px 0 6px}
+.hero p{color:var(--sub);font-size:1.12rem;margin:0}
+.cta{display:inline-block;margin-top:24px;padding:12px 22px;border-radius:999px;background:var(--fill);color:#fff;font-weight:600}
+.cta.soon{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin:12px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h3{margin:0 0 4px;font-size:1.02rem}.card p{margin:0;color:var(--sub)}
+.note{text-align:center;color:var(--sub);font-size:.95rem;margin:8px 0 40px}
+h1.page{font-size:1.7rem;margin:28px 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px}
+h3{font-size:1.02rem;margin:22px 0 4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;list-style-position:outside}
+details p{margin:8px 0 0;color:var(--sub)}
+.contact{margin:30px 0 10px;text-align:left}
+.contact .cta{margin-top:12px}
+.updated{color:var(--sub);font-size:.85rem}
+.summary{color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 48px;color:var(--sub);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
+.js [data-lang]{display:none}.js [data-lang].on{display:block}.js nav[data-lang].on{display:flex}
+</style>
+
+<script>
+(function(){
+  var langs=["pt", "en", "zh", "ja"], root=document.documentElement; root.classList.add('js');
+  function pick(){
+    var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+    if(saved&&langs.indexOf(saved)>=0) return saved;
+    var nav=(navigator.languages||[navigator.language||'en']);
+    for(var i=0;i<nav.length;i++){var c=(nav[i]||'').slice(0,2).toLowerCase(); if(langs.indexOf(c)>=0) return c;}
+    return 'en';
+  }
+  function show(l){
+    document.querySelectorAll('[data-lang]').forEach(function(n){n.classList.toggle('on',n.getAttribute('data-lang')===l)});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.value===l)});
+    root.lang=l; try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){show(b.value)})});
+    show(pick());
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt="">Leitor QR</a>
+  <div class="menu"><span data-lang="pt"><a href="index.html">Início</a> · <a href="support.html">Suporte</a> · <a href="privacy-policy.html">Privacidade</a></span><span data-lang="en"><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy-policy.html">Privacy</a></span><span data-lang="zh"><a href="index.html">首页</a> · <a href="support.html">支持</a> · <a href="privacy-policy.html">隐私</a></span><span data-lang="ja"><a href="index.html">ホーム</a> · <a href="support.html">サポート</a> · <a href="privacy-policy.html">プライバシー</a></span></div>
+</header>
+<div class="langs" role="group"><button type="button" value="pt" aria-pressed="false">Português</button><button type="button" value="en" aria-pressed="false">English</button><button type="button" value="zh" aria-pressed="false">简体中文</button><button type="button" value="ja" aria-pressed="false">日本語</button></div>
+<main data-lang="pt">
+<h1 class="page">Privacidade e termos</h1>
+<p class="updated">Última atualização: novembro de 2026</p>
+<h2 id="privacy">Política de Privacidade</h2>
+<p class="summary">O Leitor QR é uma ferramenta 100% local e voltada para a privacidade. Não coletamos, não rastreamos e não compartilhamos seus dados pessoais ou histórico de códigos.</p>
+<h3>1. Zero Coleta de Dados Pessoais</h3><p>Não solicitamos registro de conta, nome, número de telefone ou endereço de e-mail para usar o aplicativo. Toda a experiência é anônima e livre de identificadores persistentes de publicidade.</p>
+<h3>2. Uso de Câmera e Fotos</h3><p>A câmera é acessada exclusivamente em tempo real para a detecção e leitura de códigos QR e de barras via framework Apple Vision. Nenhuma imagem ou sequência de vídeo é gravada ou transmitida para servidores externos. O acesso às fotos é solicitado apenas quando você decide importar uma imagem para leitura ou salvar um código gerado.</p>
+<h3>3. Armazenamento Exclusivamente Local</h3><p>Seu histórico de leitura e os códigos que você cria são salvos localmente no seu dispositivo usando o banco de dados interno do sistema. Esses dados nunca saem do seu dispositivo e você pode excluí-los individualmente ou por completo a qualquer momento.</p>
+<h3>4. Compras no Aplicativo e Faturamento</h3><p>Todas as compras são processadas com segurança pela Apple App Store (StoreKit 2). Este aplicativo não acessa, nem coleta números de cartão, senhas de pagamento ou quaisquer credenciais financeiras.</p>
+<h3>5. Sem Anúncios e Sem Rastreamento de Terceiros</h3><p>O aplicativo não inclui SDKs de publicidade direcionada nem plataformas de monitoramento de terceiros. Sua navegação e uso permanecem estritamente privados.</p>
+<h2 id="terms">Termos de Uso</h2>
+<p class="summary">Ao baixar e usar o Leitor QR, você concorda com estes termos. O serviço é disponibilizado para uso pessoal no âmbito do ecossistema iOS.</p>
+<h3>1. Concessão de Licença</h3><p>Concedemos a você uma licença pessoal, não exclusiva, intransferível e revogável para instalar e usar o Leitor QR em dispositivos Apple associados à sua conta pessoal, em conformidade com as regras de uso da App Store.</p>
+<h3>2. Compra única</h3><p>O Leitor QR Premium é oferecido como compra única, com acesso permanente a todos os recursos e sem renovação automática. O preço em vigor é o exibido na App Store no momento da compra. Todos os pagamentos são processados pela sua conta Apple ID através da App Store. Um passe de 7 dias comprado anteriormente continua válido até expirar.</p>
+<h3>3. Restauração e reembolsos</h3><p>Você pode restaurar compras anteriores a qualquer momento usando o botão &quot;Restaurar compras&quot; na tela de assinatura. Reembolsos são gerenciados exclusivamente pela Apple; solicite em reportaproblem.apple.com ou através do seu histórico de compras na App Store.</p>
+<h3>4. Propriedade Intelectual e Uso Aceitável</h3><p>Todos os direitos sobre o design, ícones, logotipos e tecnologia pertencem ao criador do aplicativo. É expressamente proibido usar o aplicativo para gerar códigos que levem a conteúdos maliciosos, esquemas fraudulentos ou que violem a legislação aplicável.</p>
+<h3>5. Isenção de Responsabilidade</h3><p>O aplicativo é fornecido &#x27;como está&#x27;. Não nos responsabilizamos pelo conteúdo, segurança ou precisão de sites ou informações de terceiros codificados nos códigos que você lê com o aplicativo.</p>
+<h2>Dúvidas e Suporte</h2>
+<p>Para qualquer questão legal, de privacidade ou suporte, entre em contato pelo genweimi@gmail.com.</p>
+<p><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></p>
+</main>
+<main data-lang="en">
+<h1 class="page">Privacy &amp; terms</h1>
+<p class="updated">Last updated: November 2026</p>
+<h2 id="privacy-en">Privacy Policy</h2>
+<p class="summary">Leitor QR is a 100% local, privacy-focused tool. We don&#x27;t collect, track, or share your personal data or code history.</p>
+<h3>1. Zero Collection of Personal Data</h3><p>We don&#x27;t ask for account registration, your name, phone number, or email address to use the app. The entire experience is anonymous and free of persistent advertising identifiers.</p>
+<h3>2. Use of Camera and Photos</h3><p>The camera is accessed only in real time to detect and scan QR and barcodes via the Apple Vision framework. No image or video stream is recorded or transmitted to external servers. Photo library access is requested only when you choose to import an image for scanning or save a generated code.</p>
+<h3>3. Local-Only Storage</h3><p>Your scan history and the codes you create are stored locally on your device using the system&#x27;s internal database. This data never leaves your device, and you can delete it individually or in full at any time.</p>
+<h3>4. In-App Purchases and Billing</h3><p>All purchases are securely processed by the Apple App Store (StoreKit 2). This app cannot access or collect any card numbers, payment passwords, or financial credentials.</p>
+<h3>5. No Ads and No Third-Party Tracking</h3><p>The app contains no targeted advertising SDKs or third-party tracking platforms. Your browsing and usage remain strictly private.</p>
+<h2 id="terms-en">Terms of Use</h2>
+<p class="summary">By downloading and using Leitor QR, you agree to these terms. The service is provided for personal use within the iOS ecosystem.</p>
+<h3>1. License Grant</h3><p>We grant you a personal, non-exclusive, non-transferable, and revocable license to install and use Leitor QR on Apple devices associated with your personal account, in accordance with the App Store usage rules.</p>
+<h3>2. One-time purchase</h3><p>Leitor QR Premium is offered as a one-time purchase with permanent access to all features and no automatic renewal. The applicable price is the one displayed in the App Store at the time of purchase. All payments are processed through your Apple ID via the App Store. A 7-day pass purchased earlier remains valid until it expires.</p>
+<h3>3. Restoring purchases and refunds</h3><p>You can restore previous purchases at any time using the &quot;Restore Purchases&quot; button on the subscription screen. Refunds are handled exclusively by Apple; request them at reportaproblem.apple.com or via your App Store purchase history.</p>
+<h3>4. Intellectual Property and Acceptable Use</h3><p>All rights to the design, icons, logos, and technology belong to the app&#x27;s creator. You are expressly prohibited from using the app to generate codes that lead to malicious content, fraudulent schemes, or that violate applicable law.</p>
+<h3>5. Disclaimer of Liability</h3><p>The app is provided &#x27;as is&#x27;. We are not responsible for the content, safety, or accuracy of third-party websites or information encoded in codes you scan with the app.</p>
+<h2>Questions &amp; Support</h2>
+<p>For any legal, privacy, or support questions, contact us at genweimi@gmail.com.</p>
+<p><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></p>
+</main>
+<main data-lang="zh">
+<h1 class="page">隐私与条款</h1>
+<p class="updated">最后更新：2026 年 11 月</p>
+<h2 id="privacy-zh">隐私政策</h2>
+<p class="summary">Leitor QR 遵循极致纯净与完全离线原则。我们绝不收集、不追踪、亦不出售您的任何个人隐私数据或扫描历史。</p>
+<h3>1. 零数据收集原则</h3><p>使用本应用无需注册账户，我们不索取您的姓名、手机号或个人信息。整个使用过程完全匿名，无任何广告追踪标识符。</p>
+<h3>2. 相机与相册权限使用</h3><p>相机权限仅用于取景器内实时捕捉与识别二维码/条形码。图像流通过 Apple 原生 Vision 框架在设备端本地进行毫秒级光学分析，绝不会录制、缓存或上传到外部服务器。相册权限仅在您主动导入图片扫码或保存自制二维码时使用。</p>
+<h3>3. 纯本地数据存储</h3><p>您的所有扫码记录及自制二维码完全保存在本机系统数据库中，不经过任何云端同步。数据由您完全掌控，您可随时在历史记录中单条删除或一键清空全部数据。</p>
+<h3>4. App 内购买与支付安全</h3><p>所有购买均由 Apple App Store (StoreKit 2) 提供高标准安全处理。本应用无法访问、亦不收集任何银行卡号、支付密码或财务凭据。</p>
+<h3>5. 零广告与零第三方追踪</h3><p>应用内不嵌入任何第三方广告联盟 SDK 或跨平台行为追踪组件，为您提供纯净无干扰的使用环境。</p>
+<h2 id="terms-zh">使用条款</h2>
+<p class="summary">下载、安装或使用 Leitor QR 即表示您同意接受本条款约束。本应用为您在 iOS 生态中提供便捷高效的码制工具服务。</p>
+<h3>1. 软件许可授权</h3><p>开发者授予您一项个人的、非排他性的、不可转让的、可撤回的许可，供您在兼容的 Apple 设备上按照 App Store 服务条款使用 Leitor QR。</p>
+<h3>2. 一次性购买</h3><p>Leitor QR Premium 以一次性买断形式提供，解锁全部功能且永久有效，不会自动续费。实际价格以购买时 App Store 展示为准。所有付款均通过 App Store 由您的 Apple ID 账户完成。此前购买的 7 天体验卡在其有效期内继续有效。</p>
+<h3>3. 恢复购买与退款</h3><p>您可随时在订阅页面点击「恢复购买」找回已购权益。退款由 Apple 独家处理，请通过 reportaproblem.apple.com 或 App Store 购买记录发起申请。</p>
+<h3>4. 知识产权与使用规范</h3><p>本应用的设计、UI 界面、自绘模板、矢量图标及软件架构均受著作权法保护。您不得使用本应用制作包含恶意软件、钓鱼欺诈或违反国家法律法规的二维码。</p>
+<h3>5. 免责声明与有限责任</h3><p>本应用按“现状”提供服务。对于您使用本软件扫描第三方二维码所访问的外部链接内容安全性、准确性及合法性，开发者不承担任何直接或间接法律责任。</p>
+<h2>联系与技术支持</h2>
+<p>如对本条款、隐私政策或使用有任何疑问，请联系我们：</p>
+<p><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></p>
+</main>
+<main data-lang="ja">
+<h1 class="page">プライバシーと利用規約</h1>
+<p class="updated">最終更新：2026 年 11 月</p>
+<h2 id="privacy-ja">プライバシーポリシー</h2>
+<p class="summary">Leitor QR は 100% ローカルでプライバシーを重視したツールです。お客様の個人情報やコードの履歴を収集、追跡、共有することは一切ありません。</p>
+<h3>1. 個人情報の完全非収集</h3><p>本アプリのご利用にあたり、アカウント登録、お名前、電話番号、メールアドレスなどは一切お尋ねしません。すべての操作は匿名で行われ、広告識別子などの永続的な識別情報は使用しません。</p>
+<h3>2. カメラと写真の使用</h3><p>カメラは Apple Vision フレームワークにより、QR コードやバーコードのリアルタイムな検知・読み取りのみに使用されます。画像や動画が記録されたり、外部サーバーへ送信されたりすることはありません。写真へのアクセスは、画像を取り込んで読み取る場合や、生成したコードを保存する場合にのみ要求されます。</p>
+<h3>3. 完全ローカルでのデータ保存</h3><p>読み取り履歴と作成したコードは、システム内蔵データベースを使用してデバイス内に保存されます。これらのデータがデバイスの外に出ることはなく、いつでも個別または一括で削除できます。</p>
+<h3>4. アプリ内購入と決済</h3><p>すべての購入はApple App Store（StoreKit 2）によって安全に処理されます。本アプリはカード番号、支払いパスワード、その他の金融情報にアクセスせず、収集もしません。</p>
+<h3>5. 広告なし・サードパーティ追跡なし</h3><p>本アプリには、ターゲット広告用 SDK やサードパーティのトラッキングプラットフォームは組み込まれていません。お客様の閲覧・利用状況は厳重にプライベートに保たれます。</p>
+<h2 id="terms-ja">利用規約</h2>
+<p class="summary">Leitor QR をダウンロードしてご利用になる場合、本規約に同意したものとみなされます。本サービスは iOS エコシステム内での個人的な利用を目的として提供されます。</p>
+<h3>1. ソフトウェア使用許諾</h3><p>当方は、App Store の利用規約に従い、お客様の個人アカウントに紐づく Apple デバイスにおいて Leitor QR をインストール・利用するための、個人的、非独占的、譲渡不可、取り消し可能なライセンスを付与します。</p>
+<h3>2. 買い切り購入</h3><p>Leitor QR Premium は一括購入で、すべての機能を永久にご利用いただけます。自動更新はありません。価格は購入時のApp Storeの表示に準じます。お支払いはApp Storeを通じてお客様のApple IDで処理されます。以前に購入した7日間パスは有効期限まで引き続きご利用いただけます。</p>
+<h3>3. 購入の復元と返金</h3><p>サブスクリプション画面の「購入を復元」ボタンから、いつでも過去の購入を復元できます。返金はAppleが独占的に処理します。reportaproblem.apple.com またはApp Storeの購入履歴からお申し込みください。</p>
+<h3>4. 知的財産権と適正使用</h3><p>デザイン、アイコン、ロゴ、技術に関するすべての権利はアプリ開発者に帰属します。悪意のあるコンテンツ、詐欺的なスキーム、または適用される法令に違反するコードを生成するために本アプリを使用することは、明示的に禁止されています。</p>
+<h3>5. 免責事項と責任の制限</h3><p>本アプリは「現状のまま」提供されます。アプリで読み取ったコードに含まれる第三者のウェブサイトや情報の内容、安全性、正確性については、当方は責任を負いません。</p>
+<h2>お問い合わせとサポート</h2>
+<p>法務、プライバシー、サポートに関するご質問は、genweimi@gmail.com までお問い合わせください。</p>
+<p><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></p>
+</main><script>
+document.addEventListener('DOMContentLoaded',function(){
+  function go(){var h=location.hash.slice(1); if(!h) return; var l=document.documentElement.lang;
+    var t=document.getElementById(l==='pt'?h:h+'-'+l)||document.getElementById(h); if(t) t.scrollIntoView();}
+  setTimeout(go,0); document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(go,0)})});
+});
+</script>
+<footer><nav data-lang="pt"><a href="support.html">Suporte</a><a href="privacy-policy.html#privacy">Privacidade</a><a href="privacy-policy.html#terms">Termos</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="en"><a href="support.html">Support</a><a href="privacy-policy.html#privacy">Privacy</a><a href="privacy-policy.html#terms">Terms</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="zh"><a href="support.html">支持</a><a href="privacy-policy.html#privacy">隐私</a><a href="privacy-policy.html#terms">条款</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="ja"><a href="support.html">サポート</a><a href="privacy-policy.html#privacy">プライバシー</a><a href="privacy-policy.html#terms">利用規約</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><span>© 2026 Leitor QR</span></footer>
+</div>
+</body>
+</html>

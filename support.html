@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitor QR — Suporte / Support</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#F4F6FB;--card:#FFFFFF;--text:#111418;--sub:#5B6475;--line:#E3E7EF;--brand:#2A52F0;--fill:#2449E6}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0E14;--card:#151A23;--text:#F2F4F8;--sub:#9AA3B2;--line:#2A3140;--brand:#7C9BFF;--fill:#3D63F5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans","PingFang SC","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:46rem;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.menu{display:flex;gap:16px;font-size:.95rem}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.langs button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.hero{text-align:center;padding:48px 0 28px}
+.hero img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(17,20,24,.16)}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:22px 0 6px}
+.hero p{color:var(--sub);font-size:1.12rem;margin:0}
+.cta{display:inline-block;margin-top:24px;padding:12px 22px;border-radius:999px;background:var(--fill);color:#fff;font-weight:600}
+.cta.soon{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin:12px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h3{margin:0 0 4px;font-size:1.02rem}.card p{margin:0;color:var(--sub)}
+.note{text-align:center;color:var(--sub);font-size:.95rem;margin:8px 0 40px}
+h1.page{font-size:1.7rem;margin:28px 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px}
+h3{font-size:1.02rem;margin:22px 0 4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;list-style-position:outside}
+details p{margin:8px 0 0;color:var(--sub)}
+.contact{margin:30px 0 10px;text-align:left}
+.contact .cta{margin-top:12px}
+.updated{color:var(--sub);font-size:.85rem}
+.summary{color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 48px;color:var(--sub);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
+.js [data-lang]{display:none}.js [data-lang].on{display:block}.js nav[data-lang].on{display:flex}
+</style>
+
+<script>
+(function(){
+  var langs=["pt", "en", "zh", "ja"], root=document.documentElement; root.classList.add('js');
+  function pick(){
+    var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+    if(saved&&langs.indexOf(saved)>=0) return saved;
+    var nav=(navigator.languages||[navigator.language||'en']);
+    for(var i=0;i<nav.length;i++){var c=(nav[i]||'').slice(0,2).toLowerCase(); if(langs.indexOf(c)>=0) return c;}
+    return 'en';
+  }
+  function show(l){
+    document.querySelectorAll('[data-lang]').forEach(function(n){n.classList.toggle('on',n.getAttribute('data-lang')===l)});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.value===l)});
+    root.lang=l; try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){show(b.value)})});
+    show(pick());
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt="">Leitor QR</a>
+  <div class="menu"><span data-lang="pt"><a href="index.html">Início</a> · <a href="support.html">Suporte</a> · <a href="privacy-policy.html">Privacidade</a></span><span data-lang="en"><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy-policy.html">Privacy</a></span><span data-lang="zh"><a href="index.html">首页</a> · <a href="support.html">支持</a> · <a href="privacy-policy.html">隐私</a></span><span data-lang="ja"><a href="index.html">ホーム</a> · <a href="support.html">サポート</a> · <a href="privacy-policy.html">プライバシー</a></span></div>
+</header>
+<div class="langs" role="group"><button type="button" value="pt" aria-pressed="false">Português</button><button type="button" value="en" aria-pressed="false">English</button><button type="button" value="zh" aria-pressed="false">简体中文</button><button type="button" value="ja" aria-pressed="false">日本語</button></div>
+<main data-lang="pt">
+<h1 class="page">Suporte</h1>
+<h2>Perguntas frequentes</h2>
+<details><summary>Como ler um código?</summary><p>Abra a aba Ler e aponte a câmera para o código. Para ler a partir de uma imagem, toque no botão de fotos no canto superior direito.</p></details><details><summary>A câmera não abre</summary><p>Vá a Ajustes do iPhone › Leitor QR e ative a Câmera.</p></details><details><summary>Como conectar a uma rede Wi‑Fi?</summary><p>Leia o código Wi‑Fi e toque em Conectar. O iOS pede uma confirmação antes de entrar na rede. Redes corporativas (WPA‑Enterprise) não são suportadas pelo iOS neste modo.</p></details><details><summary>Onde fica o meu histórico?</summary><p>Apenas no seu iPhone. Não fazemos cópias em servidores. Se apagar o app, o histórico é apagado junto.</p></details><details><summary>O que inclui o Premium?</summary><p>Histórico ilimitado, todos os estilos e modelos de QR, logotipo personalizado e o histórico de verificações de segurança. É um pagamento único, válido para sempre no seu Apple ID.</p></details><details><summary>Comprei o Premium, mas ele não aparece</summary><p>Abra a tela do Premium no app e toque em Restaurar compras, usando o mesmo Apple ID da compra.</p></details><details><summary>Como pedir reembolso?</summary><p>Os pagamentos são processados pela Apple. Peça o reembolso em reportaproblem.apple.com.</p></details><details><summary>Um código que criei não é lido</summary><p>Use cores escuras sobre fundo claro e evite contraste baixo. Ao imprimir, não reduza demais o tamanho. Com logotipo, prefira imagens simples.</p></details>
+<section class="card contact"><h3>Ainda precisa de ajuda?</h3><p>Escreva para nós. Para agilizar, inclua o modelo do iPhone, a versão do iOS e, se possível, uma captura de tela.</p>
+<a class="cta" href="mailto:genweimi@gmail.com?subject=Leitor%20QR%20-%20Suporte">Enviar e-mail</a>
+<p class="updated">genweimi@gmail.com</p></section>
+</main>
+<main data-lang="en">
+<h1 class="page">Support</h1>
+<h2>Frequently asked questions</h2>
+<details><summary>How do I scan a code?</summary><p>Open the Scan tab and point the camera at the code. To scan from an image, tap the photos button in the top-right corner.</p></details><details><summary>The camera doesn&#x27;t open</summary><p>Go to the iPhone Settings › Leitor QR and turn on Camera.</p></details><details><summary>How do I join a Wi‑Fi network?</summary><p>Scan the Wi‑Fi code and tap Connect. iOS asks you to confirm before joining. Enterprise networks (WPA‑Enterprise) aren&#x27;t supported by iOS in this mode.</p></details><details><summary>Where is my history stored?</summary><p>Only on your iPhone — nothing is copied to a server. Deleting the app also deletes the history.</p></details><details><summary>What does Premium include?</summary><p>Unlimited history, every QR style and template, a custom logo, and security check history. It&#x27;s a one-time payment that stays with your Apple ID forever.</p></details><details><summary>I bought Premium but it isn&#x27;t showing</summary><p>Open the Premium screen in the app and tap Restore Purchases, using the same Apple ID you bought with.</p></details><details><summary>How do I request a refund?</summary><p>Payments are handled by Apple. Request a refund at reportaproblem.apple.com.</p></details><details><summary>A code I created won&#x27;t scan</summary><p>Use dark colors on a light background and avoid low contrast. Don&#x27;t print it too small. If you add a logo, keep the image simple.</p></details>
+<section class="card contact"><h3>Still need help?</h3><p>Email us. To help us answer faster, include your iPhone model, iOS version and, if possible, a screenshot.</p>
+<a class="cta" href="mailto:genweimi@gmail.com?subject=Leitor%20QR%20-%20Support">Send email</a>
+<p class="updated">genweimi@gmail.com</p></section>
+</main>
+<main data-lang="zh">
+<h1 class="page">支持</h1>
+<h2>常见问题</h2>
+<details><summary>怎么扫码？</summary><p>打开「扫码」页，把相机对准二维码即可。要识别图片里的码，点右上角的相册按钮。</p></details><details><summary>相机打不开</summary><p>前往 iPhone「设置」›「Leitor QR」，打开「相机」。</p></details><details><summary>怎么连接 Wi‑Fi？</summary><p>扫描 Wi‑Fi 二维码后点「连接」，iOS 会先请你确认。企业网络（WPA‑Enterprise）在这种方式下 iOS 不支持。</p></details><details><summary>历史记录存在哪里？</summary><p>只存在你的 iPhone 上，不会上传到服务器。删除 App 时历史记录会一起删除。</p></details><details><summary>高级版包含什么？</summary><p>无限历史记录、全部二维码样式和模板、自定义 Logo，以及安全检测历史。一次付费，永久跟随你的 Apple ID。</p></details><details><summary>买了高级版但没有生效</summary><p>在 App 里打开高级版页面，点「恢复购买」。请使用购买时的同一个 Apple ID。</p></details><details><summary>怎么申请退款？</summary><p>付款由 Apple 处理，请在 reportaproblem.apple.com 申请退款。</p></details><details><summary>我生成的码扫不出来</summary><p>请用深色码点配浅色背景，避免对比度太低；打印时不要缩得太小；加 Logo 时尽量用简单的图案。</p></details>
+<section class="card contact"><h3>还需要帮助？</h3><p>给我们发邮件。附上 iPhone 型号、iOS 版本，最好再加一张截图，能更快帮你解决。</p>
+<a class="cta" href="mailto:genweimi@gmail.com?subject=Leitor%20QR%20-%20%E6%94%AF%E6%8C%81">发送邮件</a>
+<p class="updated">genweimi@gmail.com</p></section>
+</main>
+<main data-lang="ja">
+<h1 class="page">サポート</h1>
+<h2>よくある質問</h2>
+<details><summary>コードの読み取り方は？</summary><p>「スキャン」タブを開き、カメラをコードに向けてください。画像から読み取るには、右上の写真ボタンをタップします。</p></details><details><summary>カメラが起動しない</summary><p>iPhone の「設定」›「Leitor QR」で「カメラ」をオンにしてください。</p></details><details><summary>Wi‑Fi に接続するには？</summary><p>Wi‑Fi のコードを読み取り「接続」をタップします。接続前に iOS が確認を求めます。企業向けネットワーク（WPA‑Enterprise）は、この方法では iOS が対応していません。</p></details><details><summary>履歴はどこに保存されますか？</summary><p>iPhone の中だけです。サーバーには一切送信しません。App を削除すると履歴も削除されます。</p></details><details><summary>プレミアムの内容は？</summary><p>履歴の無制限保存、すべての QR スタイルとテンプレート、ロゴの追加、安全チェックの履歴。一度の支払いで、Apple ID にずっと残ります。</p></details><details><summary>購入したのに反映されない</summary><p>App のプレミアム画面で「購入を復元」をタップしてください。購入時と同じ Apple ID を使用してください。</p></details><details><summary>返金を申請するには？</summary><p>支払いは Apple が処理しています。reportaproblem.apple.com から申請してください。</p></details><details><summary>作成したコードが読み取れない</summary><p>明るい背景に濃い色を使い、コントラストが低くならないようにしてください。印刷時は小さくしすぎないこと。ロゴはシンプルな画像がおすすめです。</p></details>
+<section class="card contact"><h3>解決しない場合</h3><p>メールでお問い合わせください。iPhone の機種、iOS のバージョン、可能であればスクリーンショットを添えていただくと早く対応できます。</p>
+<a class="cta" href="mailto:genweimi@gmail.com?subject=Leitor%20QR%20-%20%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88">メールを送る</a>
+<p class="updated">genweimi@gmail.com</p></section>
+</main>
+<footer><nav data-lang="pt"><a href="support.html">Suporte</a><a href="privacy-policy.html#privacy">Privacidade</a><a href="privacy-policy.html#terms">Termos</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="en"><a href="support.html">Support</a><a href="privacy-policy.html#privacy">Privacy</a><a href="privacy-policy.html#terms">Terms</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="zh"><a href="support.html">支持</a><a href="privacy-policy.html#privacy">隐私</a><a href="privacy-policy.html#terms">条款</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><nav data-lang="ja"><a href="support.html">サポート</a><a href="privacy-policy.html#privacy">プライバシー</a><a href="privacy-policy.html#terms">利用規約</a><a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a></nav><span>© 2026 Leitor QR</span></footer>
+</div>
+</body>
+</html>
